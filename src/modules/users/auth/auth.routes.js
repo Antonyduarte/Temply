@@ -7,9 +7,12 @@ import registerController from "../register/register.controller.js"
 import { recoveryCode as forgotPassController } from "../forgotpassword/forgotPass.controller.js"
 import resetPasswordController from "../resetPassword/resetPassword.controller.js"
 import refreshTokenController from "../refresh/refresh.controller.js"
+import authMiddleware from "../../../middlewares/auth.middleware.js"
+import adminMiddleware from "../../../middlewares/admin.middleware.js"
+import { authLimiter } from "../../../middlewares/rateLimit.middleware.js"
 
-router.post("/login", loginController) // endpoint de login 
-router.post("/register", verify, registerController) // endpoint de registro
+router.post("/login", authLimiter, loginController) // endpoint de login 
+router.post("/register", authLimiter, authMiddleware, adminMiddleware, verify, registerController) // endpoint de registro
 router.post("/forgot-password", forgotPassController) // endpoint de forgotpassword
 router.put("/reset-password", resetPasswordController.setPassword)
 

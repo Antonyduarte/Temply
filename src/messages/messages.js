@@ -17,6 +17,9 @@ const MESSAGES = {
     INVALID_LOGIN: "Login inválido",
     REGEX_MAIL: "Formato inválido de e-mail",
     INVALID_PASSWORD: "Sua senha deve conter mais de 8 dígitos",
+    
+    //rate limit
+    RATE_LIMIT_MSG: "Limite de requisições excedido. Tente novamente mais tarde",
 
     //INTERNAL SERVER ERROR
     INTERNAL_ERROR: "INTERNAL_ERROR",

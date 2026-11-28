@@ -2,14 +2,22 @@ import "dotenv/config"
 import express from "express"
 import cors from "cors"
 import { apiResponse } from "./utils/response/apiRes.js"
+import { generalLimiter } from "./middlewares/rateLimit.middleware.js"
 
 const app = express()
 
-app.use(express.json())
+//rate limit global
+app.use(generalLimiter)
+
+//arquivos estáticos
+app.use(express.static("public"))
+
+//configurações
 app.use(cors({
     origin: process.env.CORS_ROUTE
 }))
-app.use(express.static("public"))
+
+app.use(express.json())
 
 app.use((req, res, next) => {
     if (req.app.locals.systemAvailable === false) {

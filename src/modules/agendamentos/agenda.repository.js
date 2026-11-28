@@ -120,6 +120,14 @@ async function getHorariosDisponiveis(data, intervaloMinutos, inicioExpediente, 
               AND DATE_ADD(TIMESTAMP(a.data, a.hora), INTERVAL ? MINUTE) > h.horario
         )
         ORDER BY h.horario
+        WHERE h.horario > NOW()
+        AND NOT EXISTS (
+            SELECT 1
+            FROM agendamentos a
+            WHERE TIMESTAMP(a.data, a.hora) < DATE_ADD(h.horario, INTERVAL ? MINUTE)
+        AND DATE_ADD(TIMESTAMP(a.data, a.hora), INTERVAL ? MINUTE)
+        > h.horario
+)
     `
 
     const parametros = [

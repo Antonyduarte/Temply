@@ -1,5 +1,6 @@
 import "dotenv/config"
 import bcrypt from "bcrypt"
+import rateLimit from "express-rate-limit"
 import { MESSAGES } from "../../../messages/messages.js"
 import * as resetRepo from "./resetPassword.repository.js"
 import * as REGEX from "../../../utils/regex/regex.js"

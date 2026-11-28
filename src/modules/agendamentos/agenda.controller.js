@@ -227,7 +227,7 @@ async function admDeleteAgenda(req, res) {
 
     try {
         const { id }  = req.params
-        if (id.length === 0) {
+        if (id.affectedRows === 0) {
             return res.status(400).json(apiRes.apiResponse(
                 false,
                 MESSAGES.EMPTY_DATA_MSG

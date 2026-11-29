@@ -2,12 +2,12 @@ import "dotenv/config"
 import express from "express"
 import cors from "cors"
 import { apiResponse } from "./utils/response/apiRes.js"
-import { generalLimiter } from "./middlewares/rateLimit.middleware.js"
+import { authLimiter, generalLimiter } from "./middlewares/rateLimit.middleware.js"
 
 const app = express()
 
 //rate limit global
-app.use(generalLimiter)
+// app.use(generalLimiter)
 
 //arquivos estáticos
 app.use(express.static("public"))

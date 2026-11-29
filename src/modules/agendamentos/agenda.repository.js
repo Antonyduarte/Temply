@@ -30,7 +30,7 @@ async function horarioVerify(data, hora, intervaloMinutos, agendamentoId = null)
     let query = `
         SELECT id
         FROM agendamentos
-        WHERE TIMESTAMP(data, hora) < DATE_ADD(TIMESTAMP(?, ?), INTERVAL ? MINUTE)
+        WHERE status = 'PENDING' AND TIMESTAMP(data, hora) < DATE_ADD(TIMESTAMP(?, ?), INTERVAL ? MINUTE)
           AND DATE_ADD(TIMESTAMP(data, hora), INTERVAL ? MINUTE) > TIMESTAMP(?, ?)
     `
 

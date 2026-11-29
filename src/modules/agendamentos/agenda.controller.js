@@ -210,7 +210,7 @@ async function editAgenda(req, res) {
         if (error.message === MESSAGES.TIME_CONFLICT) {
             return res.status(400).json(apiRes.apiResponse(
                 false,
-                MESSAGES.UNVAILABLE_DATA
+                "MESSAGES.UNVAILABLE_DATA"
             ))
         }
 

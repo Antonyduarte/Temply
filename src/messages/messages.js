@@ -17,6 +17,7 @@ const MESSAGES = {
     INVALID_LOGIN: "Login inválido",
     REGEX_MAIL: "Formato inválido de e-mail",
     INVALID_PASSWORD: "Sua senha deve conter mais de 8 dígitos",
+    DELETE_INVALID_PASS: "Senha incorreta",
     
     //rate limit
     RATE_LIMIT_MSG: "Limite de requisições excedido. Tente novamente mais tarde",
@@ -37,7 +38,8 @@ const MESSAGES = {
     //REFRESH TOKEN 201 GERADO COM SUCESSO
     REFRESH_TOKEN_TRUE: "Tokens renovados com sucesso",
     INVALID_REFRESH_TOKEN: "Refresh token inválido",
-    EXPIRED_REFRESH_TOKEN: "Refresh token expirado"
+    EXPIRED_REFRESH_TOKEN: "Refresh token expirado",
+    SUCCESS_DELETED_ACC: "Conta deletada com sucesso"
 }
 
 export { MESSAGES }

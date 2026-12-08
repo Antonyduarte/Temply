@@ -10,7 +10,7 @@ const trustedIps = (process.env.RATE_LIMIT_WHITELIST || '')
 
 export const generalLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, //rateLimit de 15 minutos
-    limit: 2,
+    limit: 100,
     skip: (req) => {
         const clientIp = normalize(req.ip)
 

@@ -13,4 +13,4 @@ CREATE TABLE
             KEY `idx_user_id` (`user_id`) USING BTREE,
             KEY `idx_code_hash` (`code_hash`) USING BTREE,
             CONSTRAINT `recovery_codes_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `clientes` (`id`) ON DELETE CASCADE
-    ) ENGINE = InnoDB AUTO_INCREMENT = 44 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci
+    ) ENGINE = InnoDB AUTO_INCREMENT = 46 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci

@@ -6,7 +6,8 @@ const PORT = process.env.SERVER_PORT || 3000
 
 console.log("Starting server...")
 app.listen(PORT, () => {
-    console.log(`Server running in port: ${PORT}`)
+    console.log(`Server running in port: ${PORT}\nlink: ${process.env.SERVER_HOST}`)
 })
+
 
 job.expiredAppointments()

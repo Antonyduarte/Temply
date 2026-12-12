@@ -5,7 +5,12 @@ import { MESSAGES } from "../../../messages/messages.js"
 async function setPassword(req, res) {
     try {
         const { email, code, password } = req.body
-        
+        if (!password || !email || !code) {
+            return res.status(400).json(apiRes.apiResponse(
+                false,
+                MESSAGES.EMPTY_DATA_MSG
+            ))
+        }
         if (password.length <= 8){
             return res.status(400).json(apiRes.apiResponse(
                 false,

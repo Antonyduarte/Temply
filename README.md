@@ -12,6 +12,10 @@ Backend de uma plataforma de agendamentos construída com Node.js, Express e MyS
 - Consulta pública de horários disponíveis.
 - Rotas administrativas para consultar e excluir agendamentos.
 - Servir a interface estática presente em `public/`.
+<br>
+<br>
+
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/antonyduarte/temply?utm_source=readme&utm_medium=badge)
 
 ## Tecnologias
 
@@ -161,6 +165,7 @@ Próximos passos:
 - Reforçar validações, rate limiting, logs e headers de segurança.
 - Padronizar erros e respostas da API.
 - Finalizar a integração com IA e preparar o deploy em produção.
+
 
 ## Licença
 

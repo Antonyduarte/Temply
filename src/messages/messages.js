@@ -13,7 +13,7 @@ const MESSAGES = {
     MAX_LENGTH_SCHEDULE: "O Título do agendamento deve ser menor",
     
     //ERROS DE LOGIN/REGISTER/AUTH
-    USER_NOT_FOUND: "USER_NOT_FOUND",
+    USER_NOT_FOUND: "Usuário não encontrado",
     INVALID_LOGIN: "Login inválido",
     REGEX_MAIL: "Formato inválido de e-mail",
     INVALID_PASSWORD: "Sua senha deve conter mais de 8 dígitos",

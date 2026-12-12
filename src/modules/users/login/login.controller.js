@@ -26,23 +26,18 @@ async function login(req, res) {
             result
         ))
     } catch (error) {
-        if (error.message === MESSAGES.INVALID_LOGIN) {
-            return res.status(401).json(apiRes.apiResponse(
+        if (error.message === MESSAGES.USER_NOT_FOUND) {
+            return res.status(404).json(apiRes.apiResponse(
                 false,
-                "Usuário não encontrado"
+                MESSAGES.USER_NOT_FOUND
             ))
         }
-        if (error.message === MESSAGES.INVALID_LOGIN) {
-            return res.status(401).json(apiRes.apiResponse(
-                false,
-                "Login inválido" // erro atual
-            ))
-        } else {
+
             return res.status(500).json(apiRes.apiResponse(
-                false,
-                MESSAGES.INTERNAL_ERROR_MSG
-            ))
-        }
+            false,
+            MESSAGES.INTERNAL_SERVER_ERROR,
+            error.message
+        ))
     }
 }
 

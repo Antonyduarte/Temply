@@ -100,34 +100,31 @@ async function editAgenda(data, hora, id, user_id) {
 
 // GET - lista slots livres sem expor os agendamentos existentes
 async function getHorariosDisponiveis(data, intervaloMinutos, inicioExpediente, fimExpediente) {
-    const query = `
-        WITH RECURSIVE horarios AS (
-            SELECT CAST(CONCAT(?, ' ', ?) AS DATETIME) AS horario
+   const query = `
+  WITH RECURSIVE horarios AS (
+    SELECT CAST(CONCAT(?, ' ', ?) AS DATETIME) AS horario
 
-            UNION ALL
+    UNION ALL
 
-            SELECT DATE_ADD(horario, INTERVAL ? MINUTE)
-            FROM horarios
-            WHERE DATE_ADD(horario, INTERVAL ? MINUTE)
-                  <= CAST(CONCAT(?, ' ', ?) AS DATETIME)
-        )
-        SELECT TIME_FORMAT(h.horario, '%H:%i') AS horario
-        FROM horarios h
-        WHERE NOT EXISTS (
-            SELECT 1
-            FROM agendamentos a
-            WHERE TIMESTAMP(a.data, a.hora) < DATE_ADD(h.horario, INTERVAL ? MINUTE)
-              AND DATE_ADD(TIMESTAMP(a.data, a.hora), INTERVAL ? MINUTE) > h.horario
-        )
-        ORDER BY h.horario
-        WHERE h.horario > NOW()
-        AND NOT EXISTS (
-            SELECT 1
-            FROM agendamentos a
-            WHERE TIMESTAMP(a.data, a.hora) < DATE_ADD(h.horario, INTERVAL ? MINUTE)
-        AND DATE_ADD(TIMESTAMP(a.data, a.hora), INTERVAL ? MINUTE)
-        > h.horario
-)
+    SELECT DATE_ADD(horario, INTERVAL ? MINUTE)
+    FROM horarios
+    WHERE DATE_ADD(horario, INTERVAL ? MINUTE)
+          <= CAST(CONCAT(?, ' ', ?) AS DATETIME)
+  )
+  SELECT TIME_FORMAT(h.horario, '%H:%i') AS horario
+  FROM horarios h
+  WHERE h.horario > NOW()
+    AND NOT EXISTS (
+      SELECT 1
+      FROM agendamentos a
+      WHERE TIMESTAMP(a.data, a.hora)
+              < DATE_ADD(h.horario, INTERVAL ? MINUTE)
+        AND DATE_ADD(
+              TIMESTAMP(a.data, a.hora),
+              INTERVAL ? MINUTE
+            ) > h.horario
+    )
+  ORDER BY h.horario
     `
 
     const parametros = [

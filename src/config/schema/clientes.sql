@@ -11,8 +11,8 @@ CREATE TABLE
 		SET
 			utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT 'user',
 			`password` varchar(550) NOT NULL,
-			`created_at` timestamp NOT NULL DEFAULT (now ()),
-			`modified_at` timestamp NOT NULL DEFAULT (now ()) ON UPDATE CURRENT_TIMESTAMP,
+			`created_at` timestamp NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+			`modified_at` timestamp NOT NULL DEFAULT (CURRENT_TIMESTAMP) ON UPDATE CURRENT_TIMESTAMP,
 			PRIMARY KEY (`id`) USING BTREE,
 			UNIQUE KEY `email` (`email`) USING BTREE
 	) ENGINE = InnoDB AUTO_INCREMENT = 102 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci

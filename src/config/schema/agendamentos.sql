@@ -7,8 +7,8 @@ CREATE TABLE
       utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL DEFAULT '',
       `data` date NOT NULL,
       `hora` time NOT NULL,
-      `created_at` timestamp NOT NULL DEFAULT (now ()),
-      `modified_at` timestamp NOT NULL DEFAULT (now ()) ON UPDATE CURRENT_TIMESTAMP,
+      `created_at` timestamp NOT NULL DEFAULT (CURRENT_TIMESTAMP),
+      `modified_at` timestamp NOT NULL DEFAULT (CURRENT_TIMESTAMP) ON UPDATE CURRENT_TIMESTAMP,
       `status` enum (
         'PENDING',
         'CONFIRMED',

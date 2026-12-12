@@ -15,7 +15,7 @@ async function agendar(req, res) {
             MESSAGES.EMPTY_DATA_MSG // Certifique-se de preencher todos os campos
         ))
     }
-    if (compromisso.lenght > 255){
+    if (compromisso.length > 255){
         return res.status(400).json(apiRes.apiResponse(
             false,
             MESSAGES.MAX_LENGTH_SCHEDULE
@@ -86,7 +86,9 @@ async function getHorariosDisponiveis(req, res) {
         console.error(error)
         return res.status(500).json(apiRes.apiResponse(
             false,
-            MESSAGES.INTERNAL_ERROR_MSG
+            MESSAGES.INTERNAL_ERROR_MSG,
+            error.message,
+            error.cause
         ))
     }
 }
@@ -182,14 +184,16 @@ async function editAgenda(req, res) {
         if (!DATA_REGEX.test(data)) {
             return res.status(400).json(apiRes.apiResponse(
                 false,
-                MESSAGES.INVALID_DATA
+                MESSAGES.INVALID_DATA,
+                error.message
             ))
         }
 
         if (!HORA_REGEX.test(hora)) {
             return res.status(400).json(apiRes.apiResponse(
                 false,
-                MESSAGES.INVALID_TIME
+                MESSAGES.INVALID_TIME,
+                error.message
             ))
         }
 

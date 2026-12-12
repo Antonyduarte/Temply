@@ -8,7 +8,7 @@ CREATE TABLE
             `expires_at` datetime NOT NULL,
             `used` tinyint (1) NOT NULL DEFAULT '0',
             `used_at` datetime DEFAULT NULL,
-            `created_at` timestamp NOT NULL DEFAULT (now ()),
+            `created_at` timestamp NOT NULL DEFAULT (CURRENT_TIMESTAMP),
             PRIMARY KEY (`id`) USING BTREE,
             KEY `idx_user_id` (`user_id`) USING BTREE,
             KEY `idx_code_hash` (`code_hash`) USING BTREE,

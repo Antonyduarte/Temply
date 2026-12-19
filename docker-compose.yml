@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    container_name: temply-api
+    ports:
+      - "5002:8080"
+    env_file: .env
+    environment:
+      DB_HOST: db          # sobrescreve o localhost do .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8
+    container_name: temply-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DOCKER_DB_PASSWORD} 
+      MYSQL_DATABASE: ${DOCKER_DB_NAME}
+      MYSQL_USER: ${DOCKER_DB_USER}
+      MYSQL_PASSWORD: ${DOCKER_DB_PASSWORD}
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  dbdata:

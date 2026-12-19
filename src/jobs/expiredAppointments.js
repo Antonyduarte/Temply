@@ -8,8 +8,7 @@ async function expiredAppointments() {
             await service.expireAppointments()
         }, 60000)
     } catch (error) {
-        
-        throw Error(error)
+        console.error('Erro ao atualizar agendamentos', error.message)
     }
 }
 

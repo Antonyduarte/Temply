@@ -30,6 +30,14 @@ app.use((req, res, next) => {
     next()
 })
 
+//Rota HOME TEMPORARIA
+app.get("/", (req, res) => {
+    res.status(200).json(apiResponse(
+        true,
+        "Servidor online"
+    ))
+})
+
 // Rotas de autenticação
 import authRoutes from "./modules/users/auth/auth.routes.js"
 app.use("/auth", authRoutes)

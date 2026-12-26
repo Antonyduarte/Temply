@@ -5,7 +5,7 @@ const connection = pool
 
 async function userEmail(email) {
 
-    const [rows] = await connection.query("SELECT id FROM clientes WHERE email = ?", [email])
+    const [rows] = await connection.query("SELECT id FROM users WHERE email = ?", [email])
     if (rows.length === 0) {
         return null
     }

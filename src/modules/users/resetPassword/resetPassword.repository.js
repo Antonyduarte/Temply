@@ -3,7 +3,7 @@ import pool from "../../../config/db/db.js"
 
 async function findByEmail(email){
     
-    const [result] = await pool.query("SELECT * FROM clientes WHERE email = ?", [email])
+    const [result] = await pool.query("SELECT * FROM users WHERE email = ?", [email])
 
     return result[0]
 }
@@ -33,7 +33,7 @@ async function setPasswordAndConsumeCode(newPassword, userId, recoveryCodeId) {
             return false
         }
 
-        await connection.query("UPDATE clientes SET password = ? WHERE id = ?", [newPassword, userId])
+        await connection.query("UPDATE users SET password = ? WHERE id = ?", [newPassword, userId])
 
         await connection.commit()
 

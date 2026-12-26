@@ -7,9 +7,10 @@ const INICIO_EXPEDIENTE = "09:00:00"
 const FIM_EXPEDIENTE = "18:00:00"
 
 // POST agenda
-async function agendar(user_id, compromisso, data, hora) {
+async function agendar(user_id, company_id, compromisso, data, hora) {
     
     const horarioExiste = await agendaRepo.horarioVerify(
+        company_id,
         data,
         hora,
         intervalo
@@ -21,13 +22,14 @@ async function agendar(user_id, compromisso, data, hora) {
         throw new Error(MESSAGES.TIME_CONFLICT)
     }
 
-    const create = await agendaRepo.agendar(user_id, compromisso, data, hora)
+    const create = await agendaRepo.agendar(user_id, company_id, compromisso, data, hora)
 
     return create
 }
 
-async function getHorariosDisponiveis(data) {
+async function getHorariosDisponiveis(company_id, data) {
     return agendaRepo.getHorariosDisponiveis(
+        company_id,
         data,
         intervalo,
         INICIO_EXPEDIENTE,
@@ -59,10 +61,12 @@ async function deleteAgenda(id, user_id) {
 // PUT - UPDATE agendamento
 async function editAgenda(data, hora, id, user_id) {
     const horarioExiste = await agendaRepo.horarioVerify(
+        null,
         data,
         hora,
         intervalo,
-        id
+        id,
+        user_id
     )
 
     if (horarioExiste) {

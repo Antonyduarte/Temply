@@ -4,12 +4,12 @@ import { MESSAGES } from "../../messages/messages.js"
 import { HORA_REGEX, DATA_REGEX } from "../../utils/regex/regex.js"
 
 async function agendar(req, res) {
-    const { compromisso, data, hora } = req.body
+    const { company_id, compromisso, data, hora } = req.body
 
     const horaValida = HORA_REGEX.test(hora)
     const dataValida = DATA_REGEX.test(data)
 
-    if (!compromisso || !data || !hora) {
+    if (!company_id || !Number.isInteger(Number(company_id)) || Number(company_id) <= 0 || !compromisso || !data || !hora) {
         return res.status(400).json(apiRes.apiResponse(
             false,
             MESSAGES.EMPTY_DATA_MSG // Certifique-se de preencher todos os campos
@@ -37,7 +37,7 @@ async function agendar(req, res) {
     const user_id = req.user.id
 
     try {
-        let create = await agendaService.agendar(user_id, compromisso, data, hora)
+        let create = await agendaService.agendar(user_id, Number(company_id), compromisso, data, hora)
 
         return res.status(201).json(apiRes.apiResponse(
             true,
@@ -65,9 +65,9 @@ async function agendar(req, res) {
 }
 
 async function getHorariosDisponiveis(req, res) {
-    const { data } = req.query
+    const { company_id, data } = req.query
 
-    if (!data || !DATA_REGEX.test(data)) {
+    if (!company_id || !Number.isInteger(Number(company_id)) || Number(company_id) <= 0 || !data || !DATA_REGEX.test(data)) {
         return res.status(400).json(apiRes.apiResponse(
             false,
             MESSAGES.INVALID_DATA
@@ -75,7 +75,7 @@ async function getHorariosDisponiveis(req, res) {
     }
 
     try {
-        const horarios = await agendaService.getHorariosDisponiveis(data)
+        const horarios = await agendaService.getHorariosDisponiveis(Number(company_id), data)
 
         return res.status(200).json(apiRes.apiResponse(
             true,

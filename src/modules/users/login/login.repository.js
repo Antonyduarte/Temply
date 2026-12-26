@@ -8,14 +8,14 @@ async function findByEmail(email) {
         throw new TypeError("Email deve ser uma string")
     }
 
-    const [result] = await connection.query("SELECT * FROM clientes WHERE email = ?", [email])
+    const [result] = await connection.query("SELECT * FROM users WHERE email = ?", [email])
 
     return result[0]
 }
 
 async function login(email) {
 
-    const [result] = await connection.query("SELECT * FROM clientes WHERE email = ?", [email])
+    const [result] = await connection.query("SELECT * FROM users WHERE email = ?", [email])
 
     return result[0] || null
 }

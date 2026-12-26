@@ -12,7 +12,7 @@ function generateRefreshToken() {
 function generateAccessToken(user) {
     return jwt.sign({
         id: user.id,
-        name: user.nome,
+        name: user.name,
         email: user.email,
         role: user.role
     }, process.env.SECRET_KEY, { expiresIn: "15m" })

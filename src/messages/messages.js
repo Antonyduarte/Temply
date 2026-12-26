@@ -12,12 +12,17 @@ const MESSAGES = {
     FOUND_REGISTER_FALSE: "Nenhum registro encontrado",
     MAX_LENGTH_SCHEDULE: "O Título do agendamento deve ser menor",
     
-    //ERROS DE LOGIN/REGISTER/AUTH
+    //MENSAGENS DE LOGIN/REGISTER/AUTH
     USER_NOT_FOUND: "Usuário não encontrado",
     INVALID_LOGIN: "Login inválido",
     REGEX_MAIL: "Formato inválido de e-mail",
     INVALID_PASSWORD: "Sua senha deve conter mais de 8 dígitos",
     DELETE_INVALID_PASS: "Senha incorreta",
+    COMPANY_ALREADY_EXISTS: "Empresa já cadastrada",
+    CREATED_ACC_MSG: "Conta criada com sucesso",
+    MAIL_ALREADY_EXISTS: "Email já cadastrado",
+    PHONE_ALREADY_EXISTS: "Número de telefone já cadastrado",
+    PHONE_REGEX_MESSAGE: "Número de telefone inválido",
     
     //rate limit
     RATE_LIMIT_MSG: "Limite de requisições excedido. Tente novamente mais tarde",

@@ -39,7 +39,7 @@ app.get("/", (req, res) => {
 })
 
 // Rotas de autenticação
-import authRoutes from "./modules/users/auth/auth.routes.js"
+import authRoutes from "./modules/Auth/routes/auth.routes.js"
 app.use("/auth", authRoutes)
 
 //Rotas de agendamentos/agenda

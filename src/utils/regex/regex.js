@@ -7,4 +7,6 @@ const DATA_REGEX = /^(?:(?:\d{4}-(?:(?:01|03|05|07|08|10|12)-(?:0[1-9]|[12]\d|3[
 
 const HORA_REGEX = /^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/
 
-export { NOME_REGEX, EMAIL_REGEX, DATA_REGEX, HORA_REGEX }
+const PHONE_REGEX = /^\(?[1-9]{2}\)?\s?9?[0-9]{4}-?[0-9]{4}$/;
+
+export { NOME_REGEX, EMAIL_REGEX, DATA_REGEX, HORA_REGEX, PHONE_REGEX  }

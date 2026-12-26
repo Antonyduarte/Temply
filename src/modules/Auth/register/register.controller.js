@@ -4,7 +4,7 @@ import { MESSAGES } from "../../../messages/messages.js"
 
 async function register(req, res) {
     try {
-        const { nome, email, senha } = req.body
+        const { name, email, password } = req.body
         // if (senha.length <= 8) {
         //     return res.status(400).json(apiRes.apiResponse(
         //         false,
@@ -13,7 +13,7 @@ async function register(req, res) {
         // }
         //                  Verificação do tramanho da senha feita no arquivo utils/verify/verify.js
 
-        const newUser = await registerService(nome, email, senha)
+        const newUser = await registerService(name, email, password)
 
         return res.status(201).json(apiRes.apiResponse(true, "Conta registrada com sucesso"))
     }

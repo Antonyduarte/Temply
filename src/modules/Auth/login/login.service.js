@@ -30,7 +30,7 @@ async function userLogin(email, senha) {
     // Access token curto, usado nas requisições normais da API.
     const accessToken = jwt.sign({
         id: user.id,
-        name: user.nome,
+        name: user.name,
         email: user.email,
         role: user.role
     }, process.env.SECRET_KEY, { expiresIn: "15m" })

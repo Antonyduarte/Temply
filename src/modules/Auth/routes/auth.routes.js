@@ -11,6 +11,7 @@ import authMiddleware from "../../../middlewares/auth.middleware.js"
 import adminMiddleware from "../../../middlewares/admin.middleware.js"
 import { authLimiter } from "../../../middlewares/rateLimit.middleware.js"
 import  deleteAccountController  from "../deleteAccount/deleteAcc.controller.js"
+import { companyRegister } from "../empresas/register/companyRegister.controller.js"
 
 router.post("/login", authLimiter, loginController) // endpoint de login 
 router.post("/register", 
@@ -20,6 +21,9 @@ router.post("/register",
     verify, registerController) // endpoint de registro
 router.post("/forgot-password", forgotPassController) // endpoint de forgotpassword
 router.put("/reset-password", resetPasswordController.setPassword)
+
+//registro de empresa+conta de usuário
+router.post("/company-register", companyRegister)
 
 // Não usa authMiddleware porque o access token pode já estar expirado.
 router.post("/refresh", refreshTokenController.refreshAccessToken)

@@ -11,7 +11,7 @@ async function getRefreshTokens() {
 // Busca o usuário relacionado ao refresh token para gerar um novo JWT.
 async function getUserById(user_id) {
     const [rows] = await connection.query(
-        "SELECT id, nome, email, role FROM clientes WHERE id = ?",
+        "SELECT id, name, email, role FROM users WHERE id = ?",
         [user_id]
     )
 

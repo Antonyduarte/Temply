@@ -1,14 +1,15 @@
-import mysql from "mysql2"
 import pool from "../../config/db/db.js"
 import { MESSAGES } from "../../messages/messages.js"
 
 const connection = pool
 
-// POST - AGENDAR HORARIO
-
-async function agendar(user_id, compromisso, data, hora) {
-
-    let [result] = await connection.query("INSERT INTO agendamentos (user_id, compromisso, data, hora) SELECT ?, ?, ?, ? WHERE TIMESTAMP (?, ?) > NOW() AND ? > '09:00:00' AND ? < '18:00:00' ", [user_id, compromisso, data, hora, data, hora, hora, hora])
+async function agendar(userId, companyId, description, appointmentDate, appointmentTime) {
+    const [result] = await connection.query(
+        `INSERT INTO appointments (user_id, company_id, description, appointment_date, appointment_time)
+         SELECT ?, ?, ?, ?, ?
+         WHERE TIMESTAMP(?, ?) > NOW() AND ? > '09:00:00' AND ? < '18:00:00'`,
+        [userId, companyId, description, appointmentDate, appointmentTime, appointmentDate, appointmentTime, appointmentTime, appointmentTime]
+    )
 
     if (result.affectedRows === 0) {
         throw Error(MESSAGES.INVALID_DATA)
@@ -17,79 +18,91 @@ async function agendar(user_id, compromisso, data, hora) {
     return result
 }
 
-async function horarioVerify(data, hora, intervaloMinutos, agendamentoId = null) {
-    const parametros = [
-        data,
-        hora,
-        intervaloMinutos,
-        intervaloMinutos,
-        data,
-        hora
-    ]
+async function horarioVerify(companyId, appointmentDate, appointmentTime, intervalMinutes, appointmentId = null, userId = null) {
+    const parameters = companyId === null && appointmentId
+        ? [appointmentId, userId]
+        : [companyId]
+    parameters.push(
+        appointmentDate,
+        appointmentTime,
+        intervalMinutes,
+        intervalMinutes,
+        appointmentDate,
+        appointmentTime
+    )
 
     let query = `
         SELECT id
-        FROM agendamentos
-        WHERE status = 'PENDING' AND TIMESTAMP(data, hora) < DATE_ADD(TIMESTAMP(?, ?), INTERVAL ? MINUTE)
-          AND DATE_ADD(TIMESTAMP(data, hora), INTERVAL ? MINUTE) > TIMESTAMP(?, ?)
+        FROM appointments
+        WHERE company_id = ${companyId === null && appointmentId
+            ? "(SELECT company_id FROM appointments WHERE id = ? AND user_id = ?)"
+            : "?"}
+          AND status IN ('PENDING', 'CONFIRMED')
+          AND TIMESTAMP(appointment_date, appointment_time) < DATE_ADD(TIMESTAMP(?, ?), INTERVAL ? MINUTE)
+          AND DATE_ADD(TIMESTAMP(appointment_date, appointment_time), INTERVAL ? MINUTE) > TIMESTAMP(?, ?)
     `
 
-    // Na edicao, o proprio agendamento nao deve ser considerado conflito
-    if (agendamentoId) {
+    if (appointmentId) {
         query += " AND id <> ?"
-        parametros.push(agendamentoId)
+        parameters.push(appointmentId)
     }
 
     query += " LIMIT 1"
 
-    let [result] = await connection.query(query, parametros)
-
-    return result[0] || null
+    const [rows] = await connection.query(query, parameters)
+    return rows[0] || null
 }
 
-// GET - VER AGENDAMENTOS
+async function getAgenda(userId) {
+    const [rows] = await connection.query(
+        `SELECT id, user_id, company_id, description, appointment_date, appointment_time, status
+         FROM appointments
+         WHERE user_id = ?`,
+        [userId]
+    )
 
-async function getAgenda(user_id) {
-    let [result] = await connection.query("SELECT user_id, id, compromisso, data, hora FROM agendamentos WHERE user_id = ?", [user_id])
-
-    return result
+    return rows
 }
 
 async function getAllAgenda() {
-    const [result] = await connection.query(`
+    const [rows] = await connection.query(`
         SELECT
-            agendamentos.id,
-            agendamentos.compromisso,
-            agendamentos.data,
-            agendamentos.hora,
-            clientes.id AS user_id,
-            clientes.nome AS cliente_nome,
-            clientes.email AS cliente_email
-        FROM agendamentos
-        INNER JOIN clientes ON clientes.id = agendamentos.user_id
-        ORDER BY agendamentos.data ASC, agendamentos.hora ASC
+            appointments.id,
+            appointments.user_id,
+            appointments.company_id,
+            appointments.description,
+            appointments.appointment_date,
+            appointments.appointment_time,
+            appointments.status,
+            users.name AS user_name,
+            users.email AS user_email,
+            companies.name AS company_name
+        FROM appointments
+        INNER JOIN users ON users.id = appointments.user_id
+        INNER JOIN companies ON companies.id = appointments.company_id
+        ORDER BY appointments.appointment_date ASC, appointments.appointment_time ASC
     `)
 
+    return rows
+}
+
+async function deleteAgenda(id, userId) {
+    const [result] = await connection.query(
+        "DELETE FROM appointments WHERE id = ? AND user_id = ?",
+        [id, userId]
+    )
+
     return result
 }
 
-// DELETE - CANCELAR AGENDAMENTO By id
-
-async function deleteAgenda(id, user_id) {
-    let [result] = await connection.query("DELETE FROM agendamentos WHERE id = ? AND user_id = ?", [id, user_id])
-
-    return result
-}
-
-// PUT - EDITAR AGENDAMENTO
-
-async function editAgenda(data, hora, id, user_id) {
-
-    let [result] = await connection.query(`UPDATE agendamentos
-     SET data = ?, hora = ?
-     WHERE id = ?
-     AND user_id = ?
-     AND TIMESTAMP(CONCAT(?, ' ', ?)) > NOW()`, [data, hora, id, user_id, data, hora])
+async function editAgenda(appointmentDate, appointmentTime, id, userId) {
+    const [result] = await connection.query(`
+        UPDATE appointments
+        SET appointment_date = ?, appointment_time = ?
+        WHERE id = ? AND user_id = ?
+          AND TIMESTAMP(CONCAT(?, ' ', ?)) > NOW()`,
+        [appointmentDate, appointmentTime, id, userId, appointmentDate, appointmentTime]
+    )
 
     if (result.affectedRows === 0) {
         throw Error(MESSAGES.INVALID_DATA)
@@ -98,76 +111,69 @@ async function editAgenda(data, hora, id, user_id) {
     return result
 }
 
-// GET - lista slots livres sem expor os agendamentos existentes
-async function getHorariosDisponiveis(data, intervaloMinutos, inicioExpediente, fimExpediente) {
-   const query = `
-  WITH RECURSIVE horarios AS (
-    SELECT CAST(CONCAT(?, ' ', ?) AS DATETIME) AS horario
-
-    UNION ALL
-
-    SELECT DATE_ADD(horario, INTERVAL ? MINUTE)
-    FROM horarios
-    WHERE DATE_ADD(horario, INTERVAL ? MINUTE)
-          <= CAST(CONCAT(?, ' ', ?) AS DATETIME)
-  )
-  SELECT TIME_FORMAT(h.horario, '%H:%i') AS horario
-  FROM horarios h
-  WHERE h.horario > NOW()
-    AND NOT EXISTS (
-      SELECT 1
-      FROM agendamentos a
-      WHERE TIMESTAMP(a.data, a.hora)
-              < DATE_ADD(h.horario, INTERVAL ? MINUTE)
-        AND DATE_ADD(
-              TIMESTAMP(a.data, a.hora),
-              INTERVAL ? MINUTE
-            ) > h.horario
-    )
-  ORDER BY h.horario
+async function getHorariosDisponiveis(companyId, appointmentDate, intervalMinutes, startTime, endTime) {
+    const query = `
+        WITH RECURSIVE schedule_slots AS (
+            SELECT CAST(CONCAT(?, ' ', ?) AS DATETIME) AS slot_time
+            UNION ALL
+            SELECT DATE_ADD(slot_time, INTERVAL ? MINUTE)
+            FROM schedule_slots
+            WHERE DATE_ADD(slot_time, INTERVAL ? MINUTE) <= CAST(CONCAT(?, ' ', ?) AS DATETIME)
+        )
+        SELECT TIME_FORMAT(s.slot_time, '%H:%i') AS horario
+        FROM schedule_slots s
+        WHERE s.slot_time > NOW()
+          AND NOT EXISTS (
+              SELECT 1
+              FROM appointments a
+              WHERE a.company_id = ?
+                AND a.status IN ('PENDING', 'CONFIRMED')
+                AND TIMESTAMP(a.appointment_date, a.appointment_time) < DATE_ADD(s.slot_time, INTERVAL ? MINUTE)
+                AND DATE_ADD(TIMESTAMP(a.appointment_date, a.appointment_time), INTERVAL ? MINUTE) > s.slot_time
+          )
+        ORDER BY s.slot_time
     `
 
-    const parametros = [
-        data,
-        inicioExpediente,
-        intervaloMinutos,
-        intervaloMinutos * 2,
-        data,
-        fimExpediente,
-        intervaloMinutos,
-        intervaloMinutos
+    const parameters = [
+        appointmentDate,
+        startTime,
+        intervalMinutes,
+        intervalMinutes,
+        appointmentDate,
+        endTime,
+        companyId,
+        intervalMinutes,
+        intervalMinutes
     ]
 
-    const [result] = await connection.query(query, parametros)
-
-    return result
+    const [rows] = await connection.query(query, parameters)
+    return rows
 }
 
-
-// ------------- ADMIN ENDPOINTS ----------
-
-//CANCELAR AGENDAMENTO
 async function admDeleteAgenda(id) {
-
-    const [rows] = await connection.query("DELETE FROM agendamentos WHERE id = ?", [id])
-
+    const [rows] = await connection.query("DELETE FROM appointments WHERE id = ?", [id])
     return rows
-
 }
 
 async function findExpiredAppointments() {
-
-    const [result] = await connection.query("SELECT *, DATE_ADD(CONCAT(data, ' ', hora), INTERVAL 35 MINUTE) AS horario_expiracao FROM agendamentos WHERE DATE_ADD(CONCAT(data, ' ', hora), INTERVAL 35 MINUTE) < NOW()")
-
-    return result
-
-}
-async function updateStatus() {
-
-    const [rows] = await connection.query("UPDATE agendamentos SET status = 'EXPIRED' WHERE DATE_ADD(CONCAT(data, ' ', hora), INTERVAL 35 MINUTE) < NOW() AND status IN ('PENDING', 'CONFIRMED')")
+    const [rows] = await connection.query(`
+        SELECT *, DATE_ADD(CONCAT(appointment_date, ' ', appointment_time), INTERVAL 35 MINUTE) AS expiration_time
+        FROM appointments
+        WHERE DATE_ADD(CONCAT(appointment_date, ' ', appointment_time), INTERVAL 35 MINUTE) < NOW()
+    `)
 
     return rows
+}
 
+async function updateStatus() {
+    const [rows] = await connection.query(`
+        UPDATE appointments
+        SET status = 'EXPIRED'
+        WHERE DATE_ADD(CONCAT(appointment_date, ' ', appointment_time), INTERVAL 35 MINUTE) < NOW()
+          AND status IN ('PENDING', 'CONFIRMED')
+    `)
+
+    return rows
 }
 
 export default {

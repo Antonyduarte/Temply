@@ -61,10 +61,18 @@ Nunca versione o arquivo `.env`.
 
 Execute os scripts SQL de `src/config/schema/` no banco configurado:
 
-- `clientes.sql`
-- `agendamentos.sql`
-- `recovery_codes.sql`
-- `refresh_tokens.sql`
+1. `plans.sql`
+2. `users.sql`
+3. `companies.sql`
+4. `appointments.sql`
+5. `company_users.sql`
+6. `operating_hours.sql`
+7. `services.sql`
+8. `subscriptions.sql`
+9. `recovery_codes.sql`
+10. `refresh_tokens.sql`
+
+Os schemas usam nomes em inglês para tabelas e colunas. Para bancos existentes, aplique uma migration antes de executar estes scripts, pois os nomes antigos não são renomeados automaticamente.
 
 ## Execução
 
@@ -130,7 +138,7 @@ Authorization: Bearer seu_token_jwt
 
 | Método | Rota | Acesso |
 | --- | --- | --- |
-| `GET` | `/agendamento/disponiveis` | Público |
+| `GET` | `/agendamento/disponiveis?company_id=1&data=2026-07-20` | Público |
 | `POST` | `/agendamento` | Usuário autenticado |
 | `GET` | `/agendamento` | Usuário autenticado |
 | `PUT` | `/agendamento` | Usuário autenticado |
@@ -142,6 +150,7 @@ Exemplo de agendamento:
 
 ```json
 {
+  "company_id": 1,
   "nome": "Consulta",
   "data": "2026-07-20",
   "hora": "14:30:00"

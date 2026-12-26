@@ -10,9 +10,9 @@ async function findByEmail(email) {
     return rows[0] || null
 }
 
-async function userRegister(nome, email, senha) {
+async function userRegister(name, email, password) {
 
-    const [result] = await connection.query("INSERT INTO users(name, email, password) VALUES(?, ?, ?)", [nome, email, senha])
+    const [result] = await connection.query("INSERT INTO users(name, email, password) VALUES(?, ?, ?)", [name, email, password])
 
     return result[0] || null
 }

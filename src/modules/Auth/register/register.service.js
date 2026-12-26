@@ -3,7 +3,7 @@ import bcrypt from "bcrypt"
 import * as responses from "../../../utils/response/apiRes.js"
 import { MESSAGES } from "../../../messages/messages.js"
 
-async function userRegister(nome, email, senha) {
+async function userRegister(name, email, password) {
 
     let emailExists = await registerRepo.findByEmail(email)
     if (emailExists) {
@@ -11,9 +11,9 @@ async function userRegister(nome, email, senha) {
     }
 
     let saltRounds = 10
-    const hashedPass = await bcrypt.hash(senha, saltRounds)
+    const hashedPass = await bcrypt.hash(password, saltRounds)
 
-    const user = await registerRepo.userRegister(nome, email, hashedPass)
+    const user = await registerRepo.userRegister(name, email, hashedPass)
 
     return responses.apiResponse(true, "Conta registrada com sucesso")
 }

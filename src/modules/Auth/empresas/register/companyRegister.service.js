@@ -59,7 +59,7 @@ async function registerCompanyAndUser({
 
         console.log("- Criando empresa")
 
-        await companyUser(userId, companyId, connection)
+        await companyUser(userId, companyId, companyName, connection)
         console.log("- Conectando usuário com a empresa...")
 
         await connection.commit()

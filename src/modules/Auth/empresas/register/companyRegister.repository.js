@@ -26,9 +26,9 @@ async function createCompany(companyName, description, phone, address, connectio
 
 }
 
-async function companyUser(user_id, company_id, connection) {
+async function companyUser(user_id, company_id, company_name, connection) {
     
-    const [result] = await connection.query("INSERT INTO company_users (user_id, company_id, role) VALUES (?, ?, ?)", [user_id, company_id, "OWNER"] )
+    const [result] = await connection.query("INSERT INTO company_users (user_id, company_id, company_name, role) VALUES (?, ?, ?, ?)", [user_id, company_id, company_name , "OWNER"] )
 
     return result
 
